@@ -4,7 +4,7 @@ public enum TaskStatus {
     NEW("New"),
     IN_PROGRESS("In progress"),
     DONE("Done"),
-    CANCELED("Canceled");
+    CANCELLED("Canceled");
 
     private final String taskStatusTitle;
 
@@ -17,9 +17,9 @@ public enum TaskStatus {
             return false;
         }
         return switch (this) {
-            case NEW -> (next == IN_PROGRESS || next == CANCELED);
-            case IN_PROGRESS -> next == DONE || next == CANCELED;
-            case DONE, CANCELED -> false;
+            case NEW -> (next == IN_PROGRESS || next == CANCELLED);
+            case IN_PROGRESS -> next == DONE || next == CANCELLED;
+            case DONE, CANCELLED -> false;
         };
     }
 

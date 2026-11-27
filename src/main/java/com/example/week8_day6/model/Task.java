@@ -25,8 +25,7 @@ public class Task {
     private String description;
 
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 30, name = "task_priority")
+    @Column(nullable = false, name = "task_priority")
     private TaskPriority priority;
 
     @Enumerated(EnumType.STRING)
@@ -98,16 +97,6 @@ public class Task {
         }
         this.priority = priority;
     }
-
-    /*
-    private void setStatus(TaskStatus status) {
-        if (status == null) {
-            throw new IllegalArgumentException("Task status cannot be null");
-        }
-        this.status = status;
-    }
-
-     */
 
     public void changeStatus(TaskStatus status) {
         if (!this.status.canTransitionTo(status)) {

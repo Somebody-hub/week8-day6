@@ -3,6 +3,7 @@ package com.example.week8_day6.exception;
 import com.example.week8_day6.dto.ApiError;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -14,6 +15,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.List;
 import java.util.StringJoiner;
@@ -92,16 +94,35 @@ public class ApiExceptionHandler {
     }
 
     @ExceptionHandler(StatusTransitionException.class)
-    public ResponseEntity<ApiError> handleStatusTransaction(StatusTransitionException e, HttpServletRequest request) {
+    public ResponseEntity<ApiError> handleStatusTransition(StatusTransitionException e, HttpServletRequest request) {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(new ApiError("INVALID_STATUS_TRANSITION", e.getMessage(), request.getRequestURI()));
     }
 
+    @ExceptionHandler(PropertyReferenceException.class)
+    public ResponseEntity<ApiError> handlePropertyReferenceException(PropertyReferenceException e, HttpServletRequest request) {
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(new ApiError("INVALID_SORT_PROPERTY", e.getMessage(), request.getRequestURI()));
+    }
+
+    @ExceptionHandler(NoResourceFoundException.class)
+    public ResponseEntity<ApiError> handleNoResourceFound(NoResourceFoundException e, HttpServletRequest request) {
+        return ResponseEntity
+                .status(HttpStatus.NOT_FOUND) // Возвращаем честный 404
+                .body(new ApiError(
+                        "RESOURCE_NOT_FOUND",
+                        "Endpoint not found: " + request.getRequestURI(),
+                        request.getRequestURI()
+                ));
+    }
+
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiError> handleGeneralException(Exception e, HttpServletRequest request) {
         return ResponseEntity
                 .status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(new ApiError("INTERNAL_SERVER_ERROR", e.getMessage(), request.getRequestURI()));
+                .body(new ApiError("INTERNAL_SERVER_ERROR", "", request.getRequestURI()));
     }
 }
