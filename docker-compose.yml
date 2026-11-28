@@ -6,7 +6,7 @@ services:
     container_name: week8_db
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: week8
     ports:
       - "5432:5432"

@@ -110,7 +110,7 @@ public class ApiExceptionHandler {
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<ApiError> handleNoResourceFound(NoResourceFoundException e, HttpServletRequest request) {
         return ResponseEntity
-                .status(HttpStatus.NOT_FOUND) // Возвращаем честный 404
+                .status(HttpStatus.NOT_FOUND)
                 .body(new ApiError(
                         "RESOURCE_NOT_FOUND",
                         "Endpoint not found: " + request.getRequestURI(),
